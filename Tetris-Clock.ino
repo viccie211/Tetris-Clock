@@ -3059,7 +3059,7 @@ void gameVulGevuldeMatrixAan() {
     int pDraai = vallendBlokje.draai;
     int pHoogte = vallendBlokje.hoogte + tetrisBlokje[pBlokje][pDraai][vakje][h];
     int pBreedte = vallendBlokje.breedte + tetrisBlokje[pBlokje][pDraai][vakje][b];
-    GEVULDE_GAME_MATRIX[pHoogte][pBreedte] = vallendBlokje.kleur;
+    GEVULDE_GAME_MATRIX[pHoogte][pBreedte] = guidelineColorMap[vallendBlokje.blokje];
   }
 }
 
