@@ -3,8 +3,6 @@
  * Niet alleen een klok, maar je kunt er ook het spel mee spelen.
  * Met een matrix van 16x32. LOLIN D32 PRO, maar dat is standaard.
  * Inmiddels versie 1.5.
-
- Voor nu: kleuren aangepast mbv guidelinecolormap.
  * ****************************************************************
  */
 
@@ -224,7 +222,7 @@ int tetrisControle[AANTALBLOKJES][AANTALDRAAI][CIJFERBREEDTE] = {
   { { NC, 0, -1, -1, NC, NC }, { NC, NC, -2, -1, NC, NC }, { NM, NM, NM, NM, NM, NM }, { NM, NM, NM, NM, NM, NM } }
 };  // de Z op 270 graden
 
-int guideLineColorMap[AANTALBLOKJES] = { WK_UIT, WK_CYAAN, WK_ORANJE, WK_BLAUW, WK_GEEL, WK_GROEN, WK_MAGENTA, WK_ROOD };
+int guidelineColorMap[AANTALBLOKJES] = { WK_UIT, WK_CYAAN, WK_ORANJE, WK_BLAUW, WK_GEEL, WK_GROEN, WK_MAGENTA, WK_ROOD };
 /* ********************************************************************************** */
 /* Constanten en variabelen voor het vinden van mogelijke oplossingen                 */
 /* ********************************************************************************** */
@@ -1614,13 +1612,13 @@ void toonDisplayInBlokKleur(int w1, int w2, int w3, int w4, int kBasis)
         int tb = OPL[valGetal[positie]][welkeOplossing(positie)][stap].blokje;
         int volgordeKleur = 1 + ((kBasis + stap + tb) % (AANTALBLOKJES - 1));
         int wisselKleur = 1 + ((kBasis + tb) % (AANTALBLOKJES - 1));
-        int guideLineColor = guideLineColorMap[tb];
+        int guidelineColor = guidelineColorMap[tb];
         switch (KleurenModus) {
           case KM_BLOKJESWAARDE:
-            convertKleurToRGB(guideLineColor, klr, klg, klb);
+            convertKleurToRGB(guidelineColor, klr, klg, klb);
             break;
           case KM_BLOK_DAN_MONO: 
-            convertKleurToRGB(guideLineColor, klr, klg, klb);
+            convertKleurToRGB(guidelineColor, klr, klg, klb);
             break;
           case KM_VOLGORDELIJK:
             convertKleurToRGB(volgordeKleur, klr, klg, klb);
@@ -1813,13 +1811,13 @@ void val4TegelijkX(int w1, int w2, int w3, int w4)
           int eiPM = eitje - eiPlusMin[positie];
           if ((eiPM >= ty) and (eiPM < MATRIX_Y)) {
             GEVALLEN_EI = true;
-            int guideLineColor = guideLineColorMap[tb];
+            int guidelineColor = guidelineColorMap[tb];
             switch (KleurenModus) {
               case KM_BLOKJESWAARDE:
-                convertKleurToRGB(guideLineColor, klr, klg, klb);
+                convertKleurToRGB(guidelineColor, klr, klg, klb);
                 break;
               case KM_BLOK_DAN_MONO:
-                convertKleurToRGB(guideLineColor, klr, klg, klb);
+                convertKleurToRGB(guidelineColor, klr, klg, klb);
                 break;
               case KM_RND_BLOKKLEUR:
                 convertKleurToRGB(randomKleur, klr, klg, klb);
@@ -3042,7 +3040,8 @@ void gameBlokjeToon() {
   const int h = 0;
   const int b = 1;
   int bkr, bkg, bkb;
-  convertKleurToRGB(vallendBlokje.kleur, bkr, bkg, bkb);
+  int guidelineColor = guidelineColorMap[vallendBlokje.blokje];
+  convertKleurToRGB(guidelineColor, bkr, bkg, bkb);
   for (int vakje = 0; vakje < 4; vakje++) {
     int pBlokje = vallendBlokje.blokje;
     int pDraai = vallendBlokje.draai;
